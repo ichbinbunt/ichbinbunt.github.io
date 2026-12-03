@@ -25,6 +25,7 @@
     }
     body {
         margin: 0;
+        padding-top: 38px;
         background: var(--bg);
         color: var(--ink);
         font:
@@ -220,10 +221,40 @@
             scroll-behavior: auto;
         }
     }
-
-
+    .ticker {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        height: 38px;
+        line-height: 38px;
+        overflow: hidden;
+        white-space: nowrap;
+        background: var(--ink);
+        color: white;
+        font-size: 1.1rem;
+    }
+    .ticker-track {
+        display: flex;
+        width: max-content;
+        animation: ticker 20s linear infinite;
+    }
+    .ticker span {
+        flex: none;
+        padding-right: 100px;
+    }
+    .ticker:hover .ticker-track {
+        animation-play-state: paused;
+    }
+    @keyframes ticker {
+        to {
+            transform: translateX(calc(-1 * var(--w)));
+        }
+    }
 </style>
 <body>
+<div class="ticker"><div class="ticker-track"><span>+++ Sonntag 13. Dez um 11:00 Uhr - Gruppenfoto auf dem Rathausplatz Schwarmstedt - kommt und bringt alle mit +++</span></div></div>
 
 <main>
 <section class="hero container" id="start">
@@ -326,6 +357,19 @@ Denn Demokratie lebt davon, dass viele mitmachen.
 </div>
 </footer>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+function ticker() {
+    const track = document.querySelector(".ticker-track");
+    const first = track.firstElementChild;
+    while (track.children.length > 1) track.lastElementChild.remove();
+    const w = first.offsetWidth;
+    while (track.scrollWidth < innerWidth + w) track.append(first.cloneNode(true));
+    track.style.setProperty("--w", w + "px");
+    track.style.animationDuration = w / 100 + "s";
+}
+addEventListener("load", ticker);
+addEventListener("resize", ticker);
+</script>
 <script data-goatcounter="https://schwarmstedtistbunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
