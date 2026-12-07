@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Bürgerinitiative Schwarmstedt ist bunt">
 <title>Schwarmstedt ist bunt</title>
-</head>
 <style>
 	:root {
 		--bg: #fffaf2;
@@ -31,6 +30,9 @@
 		font:
 			17px/1.65 system-ui,
 			sans-serif;
+	}
+	body:has(dialog[open]) {
+		overflow: hidden;
 	}
 	a {
 		color: inherit;
@@ -114,21 +116,199 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 16px;
 	}
+
+	/* ---------- Flip cards: h3 = front, p = back ----------
+	   The card itself never transforms (stable hover target);
+	   only its two faces rotate. */
 	.card {
+		--c: var(--orange);
+		--r: 0deg;
+		display: grid;
+		perspective: 1100px;
+		border-radius: 20px;
+		box-shadow: 0 4px 14px rgba(35, 60, 53, 0.08);
+		cursor: pointer;
+		transition: box-shadow 0.7s;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.card:is(.flipped, :focus-visible) {
+		--r: 180deg;
+	}
+	.card:focus-visible {
+		outline: 3px solid var(--c);
+		outline-offset: 4px;
+	}
+	@media (hover: hover) {
+		.card:hover {
+			--r: 180deg;
+			box-shadow: 0 14px 30px rgba(35, 60, 53, 0.18);
+		}
+	}
+	.card > :is(h3, p) {
+		grid-area: 1 / 1;
+		display: flow-root;
+		align-content: center;
+		min-height: 210px;
+		margin: 0;
 		padding: 28px;
 		border-radius: 20px;
-		background: white;
-		text-align: center;
+		backface-visibility: hidden;
+		transform: rotateY(var(--r));
+		transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
 	}
 	.card h3 {
+		position: relative;
+		background: white;
 		font-size: clamp(1.4rem, 3vw, 2.2rem);
 		line-height: 1.2;
-		margin: 20px 0 0;
+	}
+	.card h3::after {
+		content: "↻";
+		position: absolute;
+		right: 14px;
+		bottom: 10px;
+		font-size: 1.2rem;
+		line-height: 1;
+		color: var(--c);
+		opacity: 0.6;
 	}
 	.card em {
-		color: var(--orange);
+		color: var(--c);
 		font-style: normal;
 	}
+	.card p {
+		background: var(--c);
+		color: white;
+		transform: rotateY(calc(var(--r) + 180deg));
+		font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+		font-weight: 700;
+		line-height: 1.3;
+	}
+	.card p::after {
+		content: "Weiterlesen";
+		display: block;
+		width: fit-content;
+		margin: 14px auto 0;
+		padding: 6px 16px;
+		border: 2px solid rgba(255, 255, 255, 0.8);
+		border-radius: 30px;
+		font-size: 0.9rem;
+		font-weight: 600;
+	}
+	/* Class is added/removed by JS: first as a staggered intro (--d set per card),
+	   afterwards at random intervals (no delay). */
+	.card.wiggle {
+		animation: wiggle 0.9s var(--d, 0s) ease-in-out;
+	}
+	@keyframes wiggle {
+		25% { rotate: -3deg; translate: 0 -4px; }
+		50% { rotate: 3deg; translate: 0 -4px; }
+		75% { rotate: -1.5deg; }
+	}
+
+	/* ---------- Dialog ---------- */
+	dialog {
+		--c: var(--orange);
+		--from: perspective(900px) translate(var(--dx, 0), var(--dy, 0)) scale(0.3) rotateY(90deg);
+		width: min(680px, 100% - 24px);
+		max-height: calc(100dvh - 24px);
+		padding: 0;
+		border: 0;
+		border-radius: 24px;
+		overflow: hidden;
+		background: white;
+		color: var(--ink);
+		box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+		opacity: 0;
+		transform: var(--from);
+	}
+	dialog,
+	dialog::backdrop {
+		transition:
+			opacity 0.4s,
+			transform 0.5s cubic-bezier(0.2, 1, 0.3, 1),
+			overlay 0.5s allow-discrete,
+			display 0.5s allow-discrete;
+	}
+	dialog::backdrop {
+		background: rgba(25, 47, 41, 0.6);
+		backdrop-filter: blur(4px);
+		opacity: 0;
+	}
+	dialog[open] {
+		display: flex;
+		flex-direction: column;
+		opacity: 1;
+		transform: none;
+	}
+	dialog[open]::backdrop {
+		opacity: 1;
+	}
+	@starting-style {
+		dialog[open] {
+			opacity: 0;
+			transform: var(--from);
+		}
+		dialog[open]::backdrop {
+			opacity: 0;
+		}
+	}
+	dialog .head {
+		position: relative;
+		padding: 32px 56px 24px clamp(20px, 4vw, 28px);
+		background: var(--c);
+		color: white;
+		text-align: left;
+	}
+	dialog h3 {
+		margin: 0;
+		font-size: clamp(1.6rem, 4vw, 2.4rem);
+		line-height: 1.15;
+	}
+	dialog small {
+		display: block;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		opacity: 0.85;
+	}
+	dialog .close {
+		position: absolute;
+		top: 14px;
+		right: 14px;
+		width: 40px;
+		height: 40px;
+		border: 0;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.25);
+		color: white;
+		font-size: 1.5rem;
+		line-height: 1;
+		cursor: pointer;
+		transition:
+			background 0.2s,
+			transform 0.2s;
+	}
+	dialog .close:hover {
+		background: rgba(255, 255, 255, 0.45);
+		transform: rotate(90deg);
+	}
+	dialog .close:focus-visible {
+		outline: 3px solid white;
+		outline-offset: 2px;
+	}
+	dialog .body {
+		padding: 26px clamp(20px, 4vw, 28px) 20px;
+		overflow-y: auto;
+		text-align: left;
+	}
+	dialog .body p {
+		margin: 0 0 1em;
+	}
+	dialog .body p:first-child {
+		font-size: 1.15em;
+		font-weight: 600;
+	}
+
 	.social a {
 		display: block;
 		padding: 20px;
@@ -220,6 +400,14 @@
 		html {
 			scroll-behavior: auto;
 		}
+		.card,
+		.card > :is(h3, p),
+		.card.wiggle,
+		dialog,
+		dialog::backdrop {
+			animation: none;
+			transition: none;
+		}
 	}
 	.ticker {
 		position: fixed;
@@ -253,6 +441,7 @@
 		}
 	}
 </style>
+</head>
 <body>
 <div class="ticker"><div class="ticker-track"><span>+++ Sonntag 13. Dez um 11:00 Uhr - Gruppenfoto auf dem Rathausplatz Schwarmstedt - kommt und bringt alle mit +++</span></div></div>
 
@@ -260,39 +449,66 @@
 <section class="hero container" id="start">
 	<img src="logo.png" alt="Logo von Schwarmstedt ist bunt" class="logo">
 <h1>Schwarmstedt<br>ist<br><span>BUNT</span></h1>
-<p class="intro">
-Ihr sagt <i>Ausländer</i> - ich höre <b>Menschen</b><br>
-Ihr sagt <i>Flüchtlinge</i> - ich höre <b>Menschen</b><br>
-Ihr sagt <i>Arbeitslose</i> - ich höre <b>Menschen</b>
-</p>
 </section>
 
 <section class="content manifest" id="manifest">
 <div class="container">
 <h2>Für uns geht …</h2>
 <div class="grid">
-<article class="card"><h3><em>HANDELN</em><br>über<br>meckern</h3></article>
-<article class="card"><h3><em>HELFEN</em><br>über<br>abschieben</h3></article>
-<article class="card"><h3><em>EMPATHIE</em><br>über<br>hetzen</h3></article>
-<article class="card"><h3><em>DEMOKRATIE</em><br>über<br>faschismus</h3></article>
+
+<article class="card" tabindex="0" role="button" aria-haspopup="dialog" style="--c:var(--orange);--i:0">
+<h3><em>HANDELN</em><br>über<br>Meckern</h3>
+<p>Nur Taten ändern etwas.</p>
+<div class="essay" hidden>
+	<p>Meckern ist einfach. Handeln nicht. Aber nur Handeln bewirkt etwas.</p>
+	<p>Jede Veränderung beginnt klein: mit einem Gespräch über den Gartenzaun, einer Einladung zum Kaffee, einem Anruf bei der Nachbarin, die sonst niemanden sieht. Wir müssen nicht auf die große Lösung warten, um im Kleinen anzufangen.</p>
+	<p>Wir sind eine Gruppe, in der aus Ideen Projekte werden. Dafür braucht es keine Vorkenntnisse und kein Parteibuch, nur die Bereitschaft, den ersten Schritt zu machen.</p>
+</div>
+</article>
+
+<article class="card" tabindex="0" role="button" aria-haspopup="dialog" style="--c:var(--pink);--i:1">
+<h3><em>HELFEN</em><br>über<br>Abschieben</h3>
+<p>Wo man kann, sollte man helfen.</p>
+<div class="essay" hidden>
+	<p>Menschlichkeit ist wertvoll.</p>
+	<p>Hinter jedem Schicksal steht ein Mensch, der Schutz sucht, Arbeit braucht oder einfach jemanden, der zuhört.</p>
+	<p>Wer neu ankommt, steht vor Behördenbriefen, Sprachbarrieren und der Frage, wo man hingehört. Oft hilft schon ein bisschen Begleitung: beim Ausfüllen eines Formulars, beim Weg zum Arzt oder beim Deutschüben bei einer Tasse Tee.</p>
+	<p>Abschieben löst kein Problem, es verschiebt es nur. Wir setzen auf Unterstützung vor Ort, auf Begegnung auf Augenhöhe und darauf, dass aus Fremden Nachbarn werden.</p>
+</div>
+</article>
+
+<article class="card" tabindex="0" role="button" aria-haspopup="dialog" style="--c:var(--blue);--i:2">
+<h3><em>EMPATHIE</em><br>über<br>Hetzen</h3>
+<p>Hass spaltet.</p>
+<div class="essay" hidden>
+	<p>Hetze beginnt im Kopf und endet in Gewalt.</p>
+	<p>Wer andere über einen Kamm schert, nimmt ihnen das Gesicht. Empathie holt es zurück: Sie fragt, wie es dem anderen geht, bevor sie urteilt. Das ist keine Schwäche, sondern die Grundlage jedes Zusammenlebens.</p>
+	<p>Wie oft sind wir streng mit anderen und nachsichtig mit uns selbst. Denken wir lieber daran, was wir schon erlebt haben, die Fehler die wir selber gemacht haben. Erlauben wir anderen das auch und wachsen daran gemeinsam.</p>
+	<p>Wir widersprechen, wenn Menschen herabgesetzt werden, im Netz, am Stammtisch und auf der Straße. Ruhig, klar und ohne selber zu hetzen.</p>
+</div>
+</article>
+
+<article class="card" tabindex="0" role="button" aria-haspopup="dialog" style="--c:var(--green);--i:3">
+<h3><em>DEMOKRATIE</em><br>über<br>Faschismus</h3>
+<p>Wohlstand gibt es nur in Demokratien.</p>
+<div class="essay" hidden>
+	<p>Ohne Demokratie keine Wohlstand.</p>
+	<p>Unsere Freiheit, unser Wohlstand und unsere Zukunft hängen von einer starken Demokratie ab. Sie schafft die Grundlage dafür, dass Menschen Chancen nutzen, Ideen verwirklichen und gemeinsam etwas aufbauen können.</p>
+	<p>Demokratie lebt in Vereinen, Elternabenden, Gemeinderäten und Gesprächen, überall dort, wo Menschen mitreden und Verantwortung übernehmen. Wo sich viele beteiligen, hat Ausgrenzung keinen Raum.</p>
+	<p>Gerade aus der deutschen Geschichte wissen wir, was auf dem Spiel steht, wenn wir wegsehen. Deshalb stehen wir für gleiche Rechte, Vielfalt und ein klares Nein zu Faschismus. Denn Demokratie zu schützen heißt auch, unseren Wohlstand zu sichern.</p>
+</div>
+</article>
+
 </div>
 
-<p>
-Diese Gruppe ist für alle in der Samtgemeinde Schwarmstedt und Umgebung,
-die sich konkret für ein starkes, faires Miteinander einsetzen: für gute
-Nachbarschaft, gleiche Chancen und ein Leben in Sicherheit und Würde für
-alle.<br>
-Wir bringen Menschen zusammen, die im Alltag etwas bewegen wollen –
-ob für Geflüchtete und Zugewanderte, für Menschen mit Behinderung, für
-Familien in schwierigen Lagen oder einfach für mehr Respekt im direkten
-Umfeld.<br>
-Bei uns geht es nicht um Parteipolitik, sondern um praktische Projekte:
-Begegnungen auf Augenhöhe, Unterstützung vor Ort und klare Signale gegen
-Ausgrenzung und Hass.<br>
-Wenn du Lust hast, gemeinsam Ideen zu entwickeln und sie auch umzusetzen,
-bist du hier richtig.<br>
-Denn Demokratie lebt davon, dass viele mitmachen.
-</p>
+<dialog aria-labelledby="dlg-title">
+	<div class="head">
+		<small>Für uns geht …</small>
+		<h3 id="dlg-title"></h3>
+		<form method="dialog"><button class="close" aria-label="Schließen">×</button></form>
+	</div>
+	<div class="body"></div>
+</dialog>
 
 </div>
 </section>
@@ -302,6 +518,7 @@ Denn Demokratie lebt davon, dass viele mitmachen.
 <h2>Newsletter</h2>
 <iframe width="540" height="450" src="https://168377c2.sibforms.com/v2/serve/MUIFAKGlByQf0MHAUaIPGLsGnhHcd7vNEEsq_EruXiJEsL-KR14X_WveN0gzzd1RdmZ2zWTRa5C68-MwJIvY3M6HAz4ozxgewGcesqFEaExaWNjVTOsAlHcJf_gZ_LfiHz8Asq0Kt_JJmV5MbCwaLJNGg5-edip3MsSTmIr-3zxmo8I0VjAGacxJARfTTCzgxSgbnGLCr-bfbdgxeg==" frameborder="0" scrolling="auto" allowfullscreen style="display: block;margin-left: auto;margin-right: auto;max-width: 100%;"></iframe>
 </div>
+</section>
 
 <section class="content social" id="social">
 <div class="container">
@@ -347,6 +564,7 @@ Denn Demokratie lebt davon, dass viele mitmachen.
 <p><a href="mailto:info@schwarmstedtistbunt.de">info@schwarmstedtistbunt.de</a></p>
 </div>
 </section>
+</main>
 
 <footer>
 <div class="container">
@@ -367,6 +585,81 @@ function ticker() {
 }
 addEventListener("load", ticker);
 addEventListener("resize", ticker);
+</script>
+<script>
+const grid = document.querySelector(".grid");
+const cards = [...grid.querySelectorAll(".card")];
+const dlg = document.querySelector("dialog");
+const canHover = matchMedia("(hover: hover)").matches;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+// ---------- Wiggle ----------
+let gridVisible = false;
+let started = false;
+
+function wiggle(card, delay = 0) {
+	card.style.setProperty("--d", delay + "s");
+	card.classList.add("wiggle");
+}
+
+// remove the class when done, so it can be re-triggered later
+grid.addEventListener("animationend", (e) => {
+	if (e.animationName !== "wiggle" || !e.target.classList.contains("card")) return;
+	e.target.classList.remove("wiggle");
+	e.target.style.removeProperty("--d");
+});
+
+// every 2–4.5 s a random card wiggles (if nothing else is going on)
+function randomWiggleLoop() {
+	setTimeout(() => {
+		if (gridVisible && !document.hidden && !dlg.open && !reduceMotion.matches) {
+			const idle = cards.filter((c) =>
+				!c.classList.contains("wiggle") &&
+				!c.classList.contains("flipped") &&
+				!c.matches(":hover, :focus-visible")
+			);
+			if (idle.length) wiggle(idle[Math.floor(Math.random() * idle.length)]);
+		}
+		randomWiggleLoop();
+	}, 500 + Math.random() * 2000);
+}
+
+// intro wiggle once when the cards scroll into view, then start the random loop
+new IntersectionObserver(([e]) => {
+	gridVisible = e.isIntersecting;
+	if (!gridVisible || started) return;
+	started = true;
+	if (!reduceMotion.matches) {
+		cards.forEach((c, i) => wiggle(c, i * 0.18));
+	}
+	randomWiggleLoop();
+}, { threshold: 0.3 }).observe(grid);
+
+// ---------- Dialog ----------
+// dialog grows out of the clicked card
+function show(card) {
+	const r = card.getBoundingClientRect();
+	dlg.style.cssText = `--c:${card.style.getPropertyValue("--c")};` +
+		`--dx:${r.x + r.width / 2 - innerWidth / 2}px;--dy:${r.y + r.height / 2 - innerHeight / 2}px`;
+	dlg.querySelector("h3").textContent = card.querySelector("h3").innerText;
+	dlg.querySelector(".body").innerHTML = card.querySelector(".essay").innerHTML;
+	dlg.showModal();
+}
+
+grid.addEventListener("click", (e) => {
+	const card = e.target.closest(".card");
+	if (!card) return;
+	card.classList.add("flipped"); // on touch: flip first, then open
+	setTimeout(() => show(card), canHover ? 0 : 350);
+});
+grid.addEventListener("keydown", (e) => {
+	if (e.target.matches(".card") && (e.key === "Enter" || e.key === " ")) {
+		e.preventDefault();
+		e.target.click();
+	}
+});
+dlg.addEventListener("click", (e) => e.target === dlg && dlg.close()); // backdrop
+dlg.addEventListener("close", () => grid.querySelectorAll(".flipped").forEach((c) => c.classList.remove("flipped")));
 </script>
 <script data-goatcounter="https://schwarmstedtistbunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
