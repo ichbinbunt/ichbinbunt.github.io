@@ -118,6 +118,63 @@
 		gap: 16px;
 	}
 
+	/* ---------- Danke / Gruppenfoto ----------
+	   Foto links, Text rechts: der Text liegt neben dem Bild und nicht darüber,
+	   so bleiben Gesichter und das Logo oben rechts im Foto frei. */
+	.thanks {
+		background: white;
+		overflow: hidden;
+	}
+	.thanks-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+		gap: clamp(28px, 5vw, 56px);
+		align-items: center;
+	}
+	.thanks-photo {
+		margin: 0;
+	}
+	.thanks-photo img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 24px;
+		box-shadow: 0 10px 30px rgba(35, 60, 53, 0.18);
+		rotate: -1.5deg;
+	}
+	.thanks-text {
+		text-align: left;
+	}
+	.thanks-text small {
+		display: block;
+		margin-bottom: 8px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		font-weight: 700;
+		color: var(--pink);
+	}
+	.thanks-text h2 {
+		text-align: left;
+		margin-bottom: 20px;
+	}
+	.thanks-text h2 span {
+		background: linear-gradient(90deg, var(--orange), var(--pink), var(--blue));
+		background-clip: text;
+		color: transparent;
+	}
+	.thanks-text p {
+		margin: 0 0 1em;
+	}
+	.thanks-text .lead {
+		font-size: 1.2em;
+		font-weight: 600;
+	}
+	.thanks-text .sign {
+		margin: 1.4em 0 0;
+		font-weight: 700;
+		color: var(--orange);
+	}
+
 	/* ---------- Flip cards: h3 = front, p = back ----------
 	   The card itself never transforms (stable hover target);
 	   only its two faces rotate. */
@@ -412,6 +469,19 @@
 		color: white;
 		font-size: 0.85rem;
 	}
+	@media (max-width: 800px) {
+		.thanks-layout {
+			grid-template-columns: 1fr;
+		}
+		.thanks-photo {
+			max-width: 520px;
+			margin: 0 auto;
+		}
+		.thanks-text,
+		.thanks-text h2 {
+			text-align: center;
+		}
+	}
 	@media (max-width: 600px) {
 		.hero {
 			padding: 70px 0;
@@ -442,6 +512,9 @@
 		dialog::backdrop {
 			animation: none;
 			transition: none;
+		}
+		.thanks-photo img {
+			rotate: none;
 		}
 	}
 	.ticker {
@@ -484,12 +557,29 @@
 </head>
 <body>
 <!-- Ticker: start with +++ and separate items with +++ (no +++ at the end) -->
-<div class="ticker"><div class="ticker-track">+++ Armbänder, Buttons und Kreuze ohne Haken ab jetzt erhältlich +++ Unglaubliche Teilnahme beim Gruppenfoto! Danke an alle die da waren!</div></div>
+<div class="ticker"><div class="ticker-track">+++ Armbänder, Buttons und Kreuze ohne Haken ab jetzt erhältlich +++ Unglaubliche Teilnahme beim Gruppenfoto! Danke an alle, die da waren!</div></div>
 
 <main>
 <section class="hero container" id="start">
 	<img src="images/logo.png" alt="Logo von Schwarmstedt ist bunt" class="logo">
 <h1>Schwarmstedt<br>ist<br><span>BUNT</span></h1>
+</section>
+
+<section class="content thanks" id="danke">
+<div class="container">
+<div class="thanks-layout">
+	<figure class="thanks-photo">
+		<img src="images/group.jpg" loading="lazy" alt="Gruppenfoto: Viele Menschen aus Schwarmstedt und Umgebung stehen gemeinsam für Schwarmstedt ist bunt">
+	</figure>
+	<div class="thanks-text">
+		<h2><span>Danke</span>, dass Ihr da wart!</h2>
+		<p class="lead">Wow, Schwarmstedt, wir sind absolut überwältigt! 😲</p>
+		<p>Zum <i>kleinen</i> Gruppenfoto kamen <b>über 120 Leute</b>! 🥳</p>
+		<p>Ein <b>riesiges</b> Dankeschön an alle, die dabei waren, mitgemacht, unterstützt, organisiert und die Nachricht verbreitet haben. An jeden einzelnen Menschen, der vor unser Rathaus gekommen ist.</p>
+		<p class="sign">Ihr habt ein Zeichen gesetzt ❤️</p>
+	</div>
+</div>
+</div>
 </section>
 
 <section class="content manifest" id="manifest">
