@@ -102,7 +102,8 @@
 	section.content {
 		padding: 75px 0;
 	}
-	.manifest {
+	.manifest,
+	.newsletter {
 		background: #f2ecdf;
 	}
 	h2 {
@@ -309,6 +310,36 @@
 		font-weight: 600;
 	}
 
+	.merch-text {
+		max-width: 600px;
+		margin: 0 auto;
+		font-size: 1.15em;
+	}
+	.merch-images {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-start;
+		gap: 20px;
+		margin-top: 35px;
+	}
+	.merch-images figure {
+		flex: 0 1 300px;
+		margin: 0;
+	}
+	.merch-images img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 20px;
+		box-shadow: 0 4px 14px rgba(35, 60, 53, 0.12);
+	}
+	.merch-images figcaption {
+		margin-top: 10px;
+		font-size: 0.9rem;
+		color: var(--muted);
+	}
+
 	.social a {
 		display: block;
 		padding: 20px;
@@ -395,6 +426,10 @@
 			align-items: flex-start;
 			flex-direction: column;
 		}
+		.merch-images figure {
+			flex-basis: 100%;
+			max-width: 360px;
+		}
 	}
 	@media (prefers-reduced-motion: reduce) {
 		html {
@@ -443,11 +478,11 @@
 </style>
 </head>
 <body>
-<div class="ticker"><div class="ticker-track"><span>+++ Sonntag 13. Dez um 11:00 Uhr - Gruppenfoto auf dem Rathausplatz Schwarmstedt - kommt und bringt alle mit +++</span></div></div>
+<div class="ticker"><div class="ticker-track"><span>+++ Armbänder, Buttons und Kreuze ohne Haken ab jetzt erhältlich +++</span></div></div>
 
 <main>
 <section class="hero container" id="start">
-	<img src="logo.png" alt="Logo von Schwarmstedt ist bunt" class="logo">
+	<img src="images/logo.png" alt="Logo von Schwarmstedt ist bunt" class="logo">
 <h1>Schwarmstedt<br>ist<br><span>BUNT</span></h1>
 </section>
 
@@ -510,6 +545,21 @@
 	<div class="body"></div>
 </dialog>
 
+</div>
+</section>
+
+<section class="content merch" id="merchandise">
+<div class="container">
+<h2>Merchandise</h2>
+<p class="merch-text">Armbänder sind erhältlich bei W.v. Einem in Schwarmstedt.</p>
+<div class="merch-images">
+	<figure>
+		<img src="images/wristbands.jpg" width="526" height="526" loading="lazy" alt="Eine Auswahl unserer bunten Armbänder">
+	</figure>
+	<figure>
+		<img src="images/wristbands_for_sale.jpg" width="526" height="526" loading="lazy" alt="Unsere Armbänder im Geschäft von Herbert Meier in Schwarmstedt">
+	</figure>
+</div>
 </div>
 </section>
 
