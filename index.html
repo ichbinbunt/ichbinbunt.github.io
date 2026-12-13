@@ -445,6 +445,7 @@
 		}
 	}
 	.ticker {
+		--ticker-gap: 40px; /* the one spacing used left AND right of every +++ */
 		position: fixed;
 		top: 0;
 		left: 0;
@@ -463,9 +464,13 @@
 		width: max-content;
 		animation: ticker 20s linear infinite;
 	}
-	.ticker span {
+	.ticker-set {
+		display: flex;
 		flex: none;
-		padding-right: 100px;
+	}
+	.ticker-set span {
+		flex: none;
+		padding-right: var(--ticker-gap);
 	}
 	.ticker:hover .ticker-track {
 		animation-play-state: paused;
@@ -478,7 +483,8 @@
 </style>
 </head>
 <body>
-<div class="ticker"><div class="ticker-track"><span>+++ Armbänder, Buttons und Kreuze ohne Haken ab jetzt erhältlich +++</span></div></div>
+<!-- Ticker: start with +++ and separate items with +++ (no +++ at the end) -->
+<div class="ticker"><div class="ticker-track">+++ Armbänder, Buttons und Kreuze ohne Haken ab jetzt erhältlich +++ Unglaubliche Teilnahme beim Gruppenfoto! Danke an alle die da waren!</div></div>
 
 <main>
 <section class="hero container" id="start">
@@ -640,14 +646,35 @@
 </footer>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 <script>
+const tickerTrack = document.querySelector(".ticker-track");
+// Read the editable ticker text once: items are separated by "+++"
+const tickerItems = tickerTrack.textContent
+	.split("+++")
+	.map((s) => s.trim())
+	.filter(Boolean);
+
 function ticker() {
-	const track = document.querySelector(".ticker-track");
-	const first = track.firstElementChild;
-	while (track.children.length > 1) track.lastElementChild.remove();
-	const w = first.offsetWidth;
-	while (track.scrollWidth < innerWidth + w) track.append(first.cloneNode(true));
-	track.style.setProperty("--w", w + "px");
-	track.style.animationDuration = w / 100 + "s";
+	// One "set" = +++ message +++ message ... message
+	// Every piece (each +++ and each message) has the same gap after it,
+	// so the space left and right of every +++ is identical, also at the loop point.
+	const set = document.createElement("div");
+	set.className = "ticker-set";
+	tickerItems.forEach((text) => {
+		const sep = document.createElement("span");
+		sep.textContent = "+++";
+		sep.setAttribute("aria-hidden", "true");
+		const msg = document.createElement("span");
+		msg.textContent = text;
+		set.append(sep, msg);
+	});
+
+	tickerTrack.replaceChildren(set);
+	const w = set.offsetWidth;
+	// Repeat the set so the track is always wider than the screen plus one set
+	while (tickerTrack.scrollWidth < innerWidth + w) tickerTrack.append(set.cloneNode(true));
+	tickerTrack.style.setProperty("--w", w + "px");
+	// Constant speed: 100px per second, no matter how long the text is
+	tickerTrack.style.animationDuration = w / 100 + "s";
 }
 addEventListener("load", ticker);
 addEventListener("resize", ticker);
