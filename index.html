@@ -367,6 +367,43 @@
 		font-weight: 600;
 	}
 
+	/* ---------- Foto im Vollbild ---------- */
+	.thanks-photo a {
+		display: block;
+		cursor: zoom-in;
+	}
+	.lightbox {
+		--from: scale(0.85);
+		width: 100vw;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		border-radius: 0;
+		background: #111c18;
+	}
+	.lightbox .view {
+		display: flex;
+		height: 100%;
+		overflow: auto;
+		scrollbar-width: none;
+	}
+	.lightbox img {
+		flex: none;
+		margin: auto;
+		width: 100vw;
+		height: 100dvh;
+		object-fit: contain;
+		cursor: zoom-in;
+	}
+	.lightbox.zoomed img {
+		width: 250vw;
+		height: auto;
+		cursor: zoom-out;
+	}
+	.lightbox .close {
+		background: rgba(0, 0, 0, 0.55);
+	}
+
 	.merch-text {
 		max-width: 600px;
 		margin: 0 auto;
@@ -612,7 +649,7 @@
 <div class="container">
 <div class="thanks-layout">
 	<figure class="thanks-photo">
-		<img src="images/group.jpg" loading="lazy" alt="Gruppenfoto: Viele Menschen aus Schwarmstedt und Umgebung stehen gemeinsam für Schwarmstedt ist bunt">
+		<a href="images/group.jpg"><img src="images/group.jpg" loading="lazy" alt="Gruppenfoto: Viele Menschen aus Schwarmstedt und Umgebung stehen gemeinsam für Schwarmstedt ist bunt"></a>
 	</figure>
 	<div class="thanks-text">
 		<h2><span>Danke</span>, dass Ihr da wart!</h2>
@@ -788,6 +825,12 @@
 <span>Bleib stabil</span>
 </div>
 </footer>
+<dialog class="lightbox" aria-label="Gruppenfoto">
+	<div class="view">
+		<img src="images/group.jpg" loading="lazy" alt="Gruppenfoto in groß">
+	</div>
+	<form method="dialog"><button class="close" aria-label="Schließen">×</button></form>
+</dialog>
 <script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 <script>
 const tickerTrack = document.querySelector(".ticker-track");
@@ -897,6 +940,25 @@ grid.addEventListener("keydown", (e) => {
 });
 dlg.addEventListener("click", (e) => e.target === dlg && dlg.close()); // backdrop
 dlg.addEventListener("close", () => grid.querySelectorAll(".flipped").forEach((c) => c.classList.remove("flipped")));
+
+// ---------- Group photo: full screen + zoom ----------
+const box = document.querySelector(".lightbox");
+const view = box.querySelector(".view");
+// pointer at the left edge shows the left edge of the photo, and so on
+function pan(e) {
+	view.scrollLeft = (e.clientX / innerWidth) * (view.scrollWidth - view.clientWidth);
+	view.scrollTop = (e.clientY / innerHeight) * (view.scrollHeight - view.clientHeight);
+}
+document.querySelector(".thanks-photo a").addEventListener("click", (e) => {
+	e.preventDefault();
+	box.classList.remove("zoomed");
+	box.showModal();
+});
+view.addEventListener("click", (e) => {
+	box.classList.toggle("zoomed");
+	pan(e);
+});
+view.addEventListener("pointermove", (e) => e.pointerType === "mouse" && pan(e));
 </script>
 <script data-goatcounter="https://schwarmstedtistbunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
