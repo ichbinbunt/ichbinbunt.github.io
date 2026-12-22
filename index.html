@@ -444,6 +444,40 @@
 		color: var(--muted);
 	}
 
+	/* ---------- Galerie ---------- */
+	.gallery {
+		background: white;
+	}
+	.gallery-wall {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		column-gap: 16px;
+		margin-top: 35px;
+	}
+	.gallery-wall figure {
+		flex: var(--r) 1 0;
+		min-width: 0;
+		margin: 0 0 16px;
+		rotate: -0.8deg;
+	}
+	.gallery-wall figure:nth-of-type(even) {
+		rotate: 0.8deg;
+	}
+	.gallery-wall img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 16px;
+		box-shadow: 0 4px 14px rgba(35, 60, 53, 0.18);
+	}
+	.gallery-wall i {
+		flex-basis: 100%;
+	}
+	.gallery-wall i.phone {
+		display: none;
+	}
+
 	.social a {
 		display: block;
 		padding: 20px;
@@ -554,6 +588,15 @@
 				"cross sale"
 				"cross button";
 			gap: 12px;
+		}
+		.gallery-wall {
+			column-gap: 10px;
+		}
+		.gallery-wall figure {
+			margin-bottom: 10px;
+		}
+		.gallery-wall i.phone {
+			display: block;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
@@ -762,6 +805,25 @@
 </div>
 </section>
 
+<section class="content gallery" id="galerie">
+<div class="container">
+<h2>Galerie</h2>
+<p class="merch-text">Danke an die vielen stabilen Leute, die uns Fotos ihrer Kreuze ohne Haken geschickt haben!</p>
+<div class="gallery-wall">
+	<figure style="--r:1.025"><img src="images/gallery02.jpg" width="2248" height="2194" loading="lazy" alt="Kreuz ohne Haken in einem Vorgarten"></figure>
+	<i class="phone"></i>
+	<figure style="--r:0.641"><img src="images/gallery01.jpg" width="1943" height="3033" loading="lazy" alt="Kreuz ohne Haken in einem Vorgarten"></figure>
+	<figure style="--r:1.075"><img src="images/gallery04.jpg" width="3000" height="2790" loading="lazy" alt="Kreuz ohne Haken in einem Vorgarten"></figure>
+	<i></i>
+	<figure style="--r:0.699"><img src="images/gallery03.jpg" width="1355" height="1938" loading="lazy" alt="Kreuz ohne Haken in einem Vorgarten"></figure>
+	<figure style="--r:0.762"><img src="images/gallery05.jpg" width="1603" height="2104" loading="lazy" alt="Kreuz ohne Haken in einem Vorgarten"></figure>
+	<i class="phone"></i>
+	<figure style="--r:0.609"><img src="images/gallery06.jpg" width="631" height="1036" loading="lazy" alt="Kreuz ohne Haken in einem Vorgarten"></figure>
+	<figure style="--r:0.729"><img src="images/gallery07.jpg" width="504" height="691" loading="lazy" alt="Kreuz ohne Haken in einem Vorgarten"></figure>
+</div>
+</div>
+</section>
+
 <section class="content newsletter" id="newsletter">
 <div class="container">
 <h2>Newsletter</h2>
@@ -829,7 +891,7 @@
 <footer>
 <div class="container">
 <span>© <span id="year"></span> Schwarmstedt ist bunt</span>
-<span>Bleib stabil</span>
+<span>Bleibt stabil</span>
 </div>
 </footer>
 <dialog class="lightbox" aria-label="Gruppenfoto">
