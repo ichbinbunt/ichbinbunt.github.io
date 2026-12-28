@@ -546,6 +546,15 @@
 	#social .social-icon {
 		display: flex;
 		padding: 0;
+		animation: social-wiggle 2.5s ease-in-out infinite;
+	}
+	#social .social-icon:nth-child(2) { animation-delay: 0.15s; }
+	#social .social-icon:nth-child(3) { animation-delay: 0.3s; }
+	@keyframes social-wiggle {
+		10% { rotate: -8deg; translate: 0 -4px; }
+		20% { rotate: 8deg; translate: 0 -4px; }
+		30% { rotate: -4deg; }
+		0%, 40%, 100% { rotate: 0deg; translate: 0 0; }
 	}
 	footer {
 		border: 0;
@@ -606,6 +615,7 @@
 		.card,
 		.card > :is(h3, p),
 		.card.wiggle,
+		#social .social-icon,
 		dialog,
 		dialog::backdrop {
 			animation: none;
