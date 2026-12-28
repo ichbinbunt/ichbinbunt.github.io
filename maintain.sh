@@ -30,7 +30,7 @@ if [[ "${XDG_SESSION_TYPE:-}" == "wayland" ]] &&
         wl-copy
     }
 
-elif [[ -n "${DISPLAY:-}"]] && command -v xclip >/dev/null; then
+elif [[ -n "${DISPLAY:-}" ]] && command -v xclip >/dev/null; then
 
     clipboard_read() {
         xclip -selection clipboard -o 2>/dev/null || true
