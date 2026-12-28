@@ -692,6 +692,30 @@
 	@keyframes santa-sway {
 		50% { rotate: 4deg; }
 	}
+	/* Silvester: Wunderkerze und funkelnde Sterne */
+	.santa-flame {
+		transition: scale 0.4s;
+	}
+	.santa.waving .santa-flame {
+		scale: 1.5;
+	}
+	.santa-burst {
+		animation: santa-sparkle 0.45s ease-in-out infinite alternate;
+	}
+	.santa-burst + .santa-burst {
+		animation-delay: -0.45s;
+	}
+	.santa-star {
+		animation: santa-twinkle 1.8s var(--d, 0s) ease-in-out infinite both;
+	}
+	@keyframes santa-sparkle {
+		from { scale: 0.65; rotate: 0deg; opacity: 0.6; }
+		to { scale: 1.1; rotate: 20deg; opacity: 1; }
+	}
+	@keyframes santa-twinkle {
+		0%, 100% { scale: 0.2; opacity: 0; }
+		50% { scale: 1; opacity: 1; }
+	}
 	@media (max-width: 600px) {
 		.santa {
 			width: 48px;
@@ -702,7 +726,10 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.santa,
-		.santa.waving .santa-arm {
+		.santa.waving .santa-arm,
+		.santa-flame,
+		.santa-burst,
+		.santa-star {
 			animation: none;
 			transition: none;
 		}
@@ -730,6 +757,22 @@
 	<path d="M17 24C17 8 34 2 46 10C50 13 50 18 50 24Z" fill="#e63946"/>
 	<rect x="14" y="22" width="38" height="8" rx="4" fill="#fff"/>
 	<circle cx="47" cy="9" r="5" fill="#fff"/>
+	<!-- Silvester: Arm mit Wunderkerze -->
+	<path d="M44 55L56 46" stroke="#e63946" stroke-width="9" stroke-linecap="round"/>
+	<path d="M53 48.25L56 46" stroke="#fff" stroke-width="11"/>
+	<path d="M59 43L64 23" stroke="#8a8f94" stroke-width="1.8" stroke-linecap="round"/>
+	<circle cx="59" cy="43" r="5.5" fill="#233c35"/>
+	<g transform="translate(64 23)">
+		<g class="santa-flame">
+			<path class="santa-burst" d="M0-11V11M-11 0H11M-7-7L7 7M-7 7L7-7" stroke="#f59f00" stroke-width="1.5" stroke-linecap="round"/>
+			<path class="santa-burst" d="M-3-8L3 8M-8 3L8-3M-8-3L8 3M-3 8L3-8" stroke="#ffc300" stroke-width="1.2" stroke-linecap="round"/>
+			<circle r="3" fill="#fff3b0"/>
+		</g>
+	</g>
+	<!-- Funkelnde Sterne -->
+	<g transform="translate(7 14)"><path class="santa-star" d="M0-7Q0 0 7 0Q0 0 0 7Q0 0-7 0Q0 0 0-7Z" fill="#f59f00"/></g>
+	<g transform="translate(58 3)"><path class="santa-star" style="--d:.6s" d="M0-5Q0 0 5 0Q0 0 0 5Q0 0-5 0Q0 0 0-5Z" fill="#e95d8f"/></g>
+	<g transform="translate(6 62)"><path class="santa-star" style="--d:1.2s" d="M0-6Q0 0 6 0Q0 0 0 6Q0 0-6 0Q0 0 0-6Z" fill="#6497c8"/></g>
 </svg>
 </button>
 
