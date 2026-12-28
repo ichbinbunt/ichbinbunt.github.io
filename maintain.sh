@@ -142,7 +142,7 @@ fi
 printf '%s\n' "$TASK_TEXT" > "$TASK"
 
 # Open Claude in the browser
-brave_open https://claude.ai/new &
+brave_open https://claude.ai/new
 
 # Construct the prompt.
 {
@@ -317,11 +317,7 @@ open_previews() {
     echo "New version: http://localhost:8081"
 
     # Open both previews in Brave.
-    brave_open --new-window http://localhost:8080 &
-
-    sleep 1
-
-    brave_open --new-window http://localhost:8081 &
+    brave_open --new-window http://localhost:8080 http://localhost:8081
 }
 
 # Show the full Git diff.
