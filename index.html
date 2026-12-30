@@ -562,6 +562,21 @@
 		color: white;
 		font-size: 0.85rem;
 	}
+	.legal {
+		--c: var(--ink);
+	}
+	.legal .body p:first-child {
+		font-size: 1em;
+		font-weight: 400;
+	}
+	.legal .body {
+		overflow-wrap: anywhere;
+		font-size: 0.95rem;
+	}
+	.legal h4 {
+		margin: 1.5em 0 0.4em;
+		font-size: 1.1rem;
+	}
 	@media (max-width: 800px) {
 		.thanks-layout {
 			grid-template-columns: 1fr;
@@ -962,9 +977,46 @@
 <footer>
 <div class="container">
 <span>© <span id="year"></span> Schwarmstedt ist bunt</span>
+<a href="#datenschutz" class="legal-link">Datenschutz</a>
 <span>Bleibt stabil</span>
 </div>
 </footer>
+<dialog class="legal" id="datenschutz" aria-labelledby="legal-title">
+	<div class="head">
+		<h3 id="legal-title">Daten&shy;schutz&shy;erklärung</h3>
+		<form method="dialog"><button class="close" aria-label="Schließen">×</button></form>
+	</div>
+	<div class="body">
+<h4>1. Verantwortlich</h4>
+<p>Schwarmstedt ist bunt<br>E-Mail: <a href="mailto:info@schwarmstedtistbunt.de">info@schwarmstedtistbunt.de</a></p>
+<h4>2. Aufruf der Website (Hosting)</h4>
+<p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten, insbesondere IP-Adresse, Zeitpunkt, aufgerufene Datei sowie Angaben zu Browser und Betriebssystem. GitHub protokolliert und speichert IP-Adressen zu Sicherheitszwecken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist der sichere und zuverlässige Betrieb der Website.</p>
+<h4>3. Cookies</h4>
+<p>Diese Website setzt keine Cookies und speichert keine Informationen in deinem Browser.</p>
+<h4>4. Reichweitenmessung mit GoatCounter</h4>
+<p>Um zu sehen, wie oft unsere Website besucht wird, nutzen wir GoatCounter (Betreiber: Martin Tournoij, Irland; Server in Deutschland und Finnland). Beim Laden der Seite ruft dein Browser ein unsichtbares Zählbild ab. Dabei werden IP-Adresse und Browserkennung übertragen. Daraus werden Browser, Betriebssystem, Sprache und ungefähre Herkunft (z. B. Land) für die Statistik abgeleitet. IP-Adresse und vollständige Browserkennung werden nicht dauerhaft gespeichert; zur Erkennung wiederholter Aufrufe werden sie bis zu 8 Stunden im Arbeitsspeicher gehalten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist eine datensparsame Besucherstatistik.</p>
+<h4>5. Kontakt und Vorbestellungen per E-Mail</h4>
+<p>Wenn du uns schreibst oder etwas vorbestellst, verarbeiten wir deine E-Mail-Adresse und die Angaben in deiner Nachricht, um sie zu beantworten oder die Bestellung abzuwickeln. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bestellungen) bzw. lit. f DSGVO (sonstige Anfragen; unser Interesse ist, dir zu antworten). Wir löschen die Daten, sobald das Anliegen erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen. Unser E-Mail-Anbieter verarbeitet die Nachrichten in unserem Auftrag.</p>
+<h4>6. Newsletter</h4>
+<p>Für den Newsletter nutzen wir Brevo (Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, Frankreich). Der Anmeldelink führt zu einem Formular auf den Servern von Brevo (sibforms.com). Dort werden die von dir eingegebenen Daten sowie technische Daten wie IP-Adresse und Zeitpunkt der Anmeldung verarbeitet. Brevo kann erfassen, ob ein Newsletter geöffnet und welche Links angeklickt wurden. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).</p>
+<p>Du kannst die Einwilligung jederzeit für die Zukunft widerrufen, über den Abmeldelink im Newsletter oder per E-Mail an uns. Danach löschen wir deine Daten aus dem Verteiler, soweit wir sie nicht zum Nachweis der Einwilligung noch benötigen.</p>
+<h4>7. Links zu sozialen Netzwerken</h4>
+<p>Instagram, Facebook und WhatsApp sind nur verlinkt, es sind keine Plugins eingebunden. Erst wenn du einen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen. Dann gelten dessen Datenschutzhinweise.</p>
+<h4>8. Unsere Seiten bei Instagram, Facebook und WhatsApp</h4>
+<p>Anbieter sind Meta Platforms Ireland Ltd. (Instagram, Facebook) und WhatsApp Ireland Ltd. (WhatsApp-Kanal), jeweils Merrion Road, Dublin 4, Irland. Wenn du mit uns dort interagierst, verarbeiten wir deine Nachrichten, Kommentare und Reaktionen, um mit dir zu kommunizieren und über unsere Arbeit zu informieren (Art. 6 Abs. 1 lit. f DSGVO). Für die Besucherstatistiken unserer Facebook- und Instagram-Seiten sind wir gemeinsam mit Meta verantwortlich (Art. 26 DSGVO). Weitere Informationen: <a href="https://www.facebook.com/legal/terms/page_controller_addendum" target="_blank" rel="noopener noreferrer">Vereinbarung mit Meta</a>, <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von Meta</a>, <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von WhatsApp</a>.</p>
+<h4>9. Fotos von Aktionen</h4>
+<p>Wir zeigen Fotos unserer Aktionen, um über unser bürgerschaftliches Engagement zu berichten (Art. 6 Abs. 1 lit. f DSGVO bzw., soweit erteilt, deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO). Wenn du auf einem Foto erkennbar bist und das nicht möchtest, schreib uns. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen.</p>
+<h4>10. Übermittlung in die USA</h4>
+<p>Bei GitHub und Meta/WhatsApp können Daten in die USA übermittelt werden. Grundlage ist der Angemessenheitsbeschluss zum EU-US Data Privacy Framework (Art. 45 DSGVO), soweit das Unternehmen dafür zertifiziert ist, ansonsten Standardvertragsklauseln (Art. 46 DSGVO).</p>
+<h4>11. Deine Rechte</h4>
+<p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20) sowie das Recht, Einwilligungen zu widerrufen (Art. 7 Abs. 3). Du bist nicht verpflichtet, uns Daten bereitzustellen. Ohne sie können wir aber z. B. keine Bestellung bearbeiten oder keinen Newsletter senden. Eine automatisierte Entscheidungsfindung findet nicht statt.</p>
+<h4>12. Widerspruchsrecht</h4>
+<p><b>Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, kannst du aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Eine E-Mail an uns genügt.</b></p>
+<h4>13. Beschwerderecht</h4>
+<p>Du kannst dich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
+<p>Stand: Dezember 2026</p>
+	</div>
+</dialog>
 <dialog class="lightbox" aria-label="Gruppenfoto">
 	<div class="view">
 		<img src="images/group.jpg" loading="lazy" alt="Gruppenfoto in groß">
@@ -1109,6 +1161,21 @@ view.addEventListener("click", (e) => {
 });
 view.addEventListener("pointermove", (e) => e.pointerType === "mouse" && pan(e));
 </script>
-<script data-goatcounter="https://schwarmstedtistbunt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// Datenschutzerklärung: Dialog öffnen (auch direkt über …/#datenschutz)
+const legal = document.querySelector(".legal");
+const legalLink = document.querySelector(".legal-link");
+legalLink.addEventListener("click", (e) => {
+	e.preventDefault();
+	const r = legalLink.getBoundingClientRect();
+	legal.style.setProperty("--dx", `${r.x + r.width / 2 - innerWidth / 2}px`);
+	legal.style.setProperty("--dy", `${r.y + r.height / 2 - innerHeight / 2}px`);
+	legal.showModal();
+});
+legal.addEventListener("click", (e) => e.target === legal && legal.close());
+if (location.hash === "#datenschutz") legal.showModal();
+</script>
+<!-- GoatCounter als Zählpixel: liest nichts per JavaScript vom Gerät aus -->
+<img src="https://schwarmstedtistbunt.goatcounter.com/count?p=/" alt="" width="1" height="1" referrerpolicy="no-referrer" style="position:absolute;left:-9999px">
 </body>
 </html>
